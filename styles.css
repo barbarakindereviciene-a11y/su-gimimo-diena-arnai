@@ -1,0 +1,411 @@
+:root {
+  --gold: #d4af37;
+  --gold-hover: #f1c40f;
+  --bg-dark: #0a0a0a;
+  --bg-lighter: #141414;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-dark);
+  color: var(--gold);
+  font-family: "Playfair Display", serif;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+.greeting-video-section {
+  padding: 32px 20px 20px;
+  text-align: center;
+  background: linear-gradient(180deg, #050505 0%, var(--bg-dark) 100%);
+}
+
+.greeting-video-section h2 {
+  margin: 0 0 16px;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.greeting-video {
+  display: block;
+  width: min(100%, 900px);
+  border: 2px solid var(--gold);
+  border-radius: 12px;
+  background: #000;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+}
+
+.greeting-video-wrap {
+  position: relative;
+  width: min(100%, 900px);
+  margin: 0 auto;
+}
+
+.greeting-play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 72px;
+  height: 72px;
+  padding: 0;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.72);
+  color: var(--gold);
+  font-family: inherit;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: 0.25s ease;
+  z-index: 2;
+}
+
+.greeting-play-btn:hover {
+  background: var(--gold);
+  color: var(--bg-dark);
+}
+
+.greeting-video-wrap.playing .greeting-play-btn {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hero {
+  position: relative;
+  height: 78vh;
+  display: grid;
+  place-items: start center;
+  padding-top: 32px;
+  text-align: center;
+  overflow: hidden;
+}
+
+#avatar-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  opacity: 0.6;
+  filter: contrast(1.1) brightness(0.8);
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.8) 100%);
+  z-index: -1;
+}
+
+.festive-sparkles {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(#fff, rgba(255, 255, 255, 0.2) 2px, transparent 40px),
+    radial-gradient(var(--gold), rgba(212, 175, 55, 0.15) 1px, transparent 30px),
+    radial-gradient(var(--gold-hover), rgba(241, 196, 15, 0.1) 2px, transparent 40px);
+  background-size: 550px 550px, 350px 350px, 250px 250px;
+  background-position: 0 0, 40px 60px, 130px 270px;
+  animation: sparkle-anim 30s linear infinite;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+@keyframes sparkle-anim {
+  from {
+    background-position: 0 0, 40px 60px, 130px 270px;
+  }
+  to {
+    background-position: 550px 550px, 390px 410px, 380px 520px;
+  }
+}
+
+.hero-content {
+  z-index: 1;
+  max-width: 640px;
+  margin: 0 20px 20px;
+  padding: 40px;
+  border: 1px solid var(--gold);
+  border-radius: 15px;
+  background: rgba(10, 10, 10, 0.75);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(5px);
+}
+
+.hero h1 {
+  margin: 0 0 15px;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.hero p {
+  margin: 0;
+  font-size: 1.3rem;
+  color: #ddd;
+}
+
+.hero-celebration {
+  font-size: clamp(1.4rem, 2.8vw, 2rem);
+  font-weight: 600;
+  color: #fff4cc;
+  text-shadow:
+    0 0 8px rgba(212, 175, 55, 0.8),
+    0 0 18px rgba(212, 175, 55, 0.55),
+    0 0 30px rgba(241, 196, 15, 0.35);
+  animation: celebration-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes celebration-pulse {
+  0%, 100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  50% {
+    transform: scale(1.04);
+    filter: brightness(1.15);
+  }
+}
+
+.scroll-down {
+  position: absolute;
+  bottom: 160px;
+  color: var(--gold);
+  font-size: 2rem;
+  text-decoration: none;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-15px); }
+  60% { transform: translateY(-7px); }
+}
+
+.cocktail-gallery {
+  padding: 60px 20px 20px;
+  text-align: center;
+  background: var(--bg-dark);
+}
+
+.cocktail-gallery h3 {
+  margin: 0 0 30px;
+  font-size: 2.2rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.gallery-grid {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+}
+
+.gallery-img {
+  width: 250px;
+  height: 300px;
+  object-fit: cover;
+  border: 2px solid #333;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.6);
+  transition: all 0.4s ease;
+}
+
+.gallery-img:hover {
+  transform: translateY(-10px);
+  border-color: var(--gold);
+  box-shadow: 0 15px 30px rgba(212, 175, 55, 0.4);
+}
+
+.bar-experience {
+  padding: 100px 20px;
+  text-align: center;
+  background: var(--bg-lighter);
+  border-top: 2px solid var(--gold);
+}
+
+.bar-experience h3 {
+  margin: 0 0 15px;
+  color: #fff;
+  font-size: 2.8rem;
+}
+
+.bar-experience p {
+  margin: 0 0 50px;
+  color: #aaa;
+  font-size: 1.2rem;
+}
+
+.mixer-controls {
+  max-width: 800px;
+  margin: 0 auto 40px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.ingredient-btn {
+  flex: 1 1 calc(50% - 20px);
+  min-width: 200px;
+  padding: 15px 25px;
+  font-size: 1.2rem;
+  border: 2px solid var(--gold);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.5);
+  color: var(--gold);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.ingredient-btn:hover {
+  background: rgba(212, 175, 55, 0.1);
+  transform: translateY(-2px);
+}
+
+.ingredient-btn.active {
+  background: var(--gold);
+  color: var(--bg-dark);
+  font-weight: 700;
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+}
+
+.final-btn {
+  border: none;
+  padding: 15px 50px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  background: var(--gold);
+  color: var(--bg-dark);
+}
+
+.final-btn:disabled {
+  background: #555;
+  color: #222;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+.final-btn:not(:disabled):hover {
+  background: var(--gold-hover);
+  box-shadow: 0 0 25px rgba(212, 175, 55, 0.8);
+}
+
+#result-text {
+  min-height: 80px;
+  margin-top: 30px;
+  padding: 20px;
+  font-size: 1.8rem;
+  border-radius: 10px;
+  transition: all 0.5s ease;
+}
+
+.smoke-control {
+  padding: 80px 20px;
+  text-align: center;
+  background: var(--bg-dark);
+}
+
+.smoke-control h3 {
+  margin: 0;
+  color: #ddd;
+  font-size: 2rem;
+}
+
+.slider-container {
+  margin-top: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+#smoke-slider {
+  width: 300px;
+  height: 8px;
+  cursor: pointer;
+  border-radius: 5px;
+  outline: none;
+  background: #333;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+#smoke-slider::-webkit-slider-thumb {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+#smoke-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 99;
+  mix-blend-mode: screen;
+  filter: blur(30px);
+  transition: opacity 0.5s ease-out;
+  background: radial-gradient(circle at center, rgba(200, 200, 200, 0.8) 0%, rgba(100, 100, 100, 0.4) 50%, transparent 100%);
+}
+
+footer {
+  padding: 50px 20px;
+  text-align: center;
+  border-top: 1px solid #222;
+  background: var(--bg-dark);
+}
+
+.quality-stamp {
+  display: inline-block;
+  margin-bottom: 20px;
+  padding: 15px 30px;
+  border: 2px dashed #555;
+  color: #888;
+  font-size: 1.2rem;
+  letter-spacing: 1px;
+  transform: rotate(-3deg);
+  transition: all 0.3s;
+}
+
+.quality-stamp:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+  transform: rotate(0) scale(1.05);
+}
+
+.footer-note {
+  color: #666;
+}
+
+@media (max-width: 768px) {
+  .mixer-controls {
+    flex-direction: column;
+  }
+
+  .ingredient-btn {
+    width: 100%;
+  }
+}

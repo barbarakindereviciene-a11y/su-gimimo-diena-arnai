@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fonkačita Lab: Operacija „Ne Chujeviau“</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="smoke-overlay"></div>
+
+  <section class="greeting-video-section">
+    <div class="greeting-video-wrap">
+      <video id="greeting-video" class="greeting-video" playsinline preload="metadata">
+        <source src="Fonkacita_Lab_3.mp4" type="video/mp4" />
+        Tavo naršyklė nepalaiko video rodymo.
+      </video>
+      <button id="greeting-play-btn" class="greeting-play-btn" aria-label="Paleisti sveikinimo video">
+        ▶
+      </button>
+    </div>
+  </section>
+
+  <section class="hero">
+    <video autoplay loop muted playsinline id="avatar-video" poster="Compensa_221004_SmallFile_4 (1).jpg">
+      <source src="VIETOJ_SAVO_VIDEO_FAILO.mp4" type="video/mp4" />
+    </video>
+
+    <div class="hero-overlay"></div>
+    <div class="festive-sparkles"></div>
+
+    <div class="hero-content">
+      <h1>Su gimtadieniu, ARNAI!</h1>
+      <p class="hero-celebration">Gimtadieninė „Fonkačita Lab“ atidaryta tik tau.</p>
+    </div>
+
+    <a href="#bar" class="scroll-down" aria-label="Slinkti žemyn">↓</a>
+  </section>
+
+  <section class="cocktail-gallery">
+    <h3>Legendinių Fonkačitų galerija</h3>
+    <div class="gallery-grid">
+      <img
+        class="gallery-img"
+        src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+        alt="Smoked Whiskey Cocktail"
+      />
+      <img
+        class="gallery-img"
+        src="https://t4.ftcdn.net/jpg/02/67/49/29/240_F_267492992_90kOn71Ne6ZqJyxRTRJomiaBv8wwhiih.jpg"
+        alt="Classic Margarita"
+      />
+      <img
+        class="gallery-img"
+        src="https://images.unsplash.com/photo-1536935338788-846bb9981813?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+        alt="Premium Craft Cocktail"
+      />
+    </div>
+  </section>
+
+  <section class="bar-experience" id="bar">
+    <h3>Mix Your Fonkačita Lab Legend</h3>
+    <p>Pasirink ingredientus ir sukurk jubiliejinį gėrimą. Atsargiai!</p>
+
+    <div class="mixer-controls">
+      <button class="ingredient-btn" data-type="spirit" id="tequila-btn">Liaudies tekila</button>
+      <button class="ingredient-btn" data-type="spirit" id="whiskey-btn">Smoked viskis (auksas)</button>
+      <button class="ingredient-btn" data-type="citrus" id="lime-btn">Laimas</button>
+      <button class="ingredient-btn" data-type="stabilizer" id="stabilizer-btn">Stabilizatorius (draustinis)</button>
+    </div>
+
+    <button class="ingredient-btn final-btn" id="mix-btn" disabled>Maišyti! →</button>
+    <div id="result-text"></div>
+  </section>
+
+  <section class="smoke-control">
+    <h3>Dūmo intensyvumo kontrolė</h3>
+    <div class="slider-container">
+      <span>Skaidru</span>
+      <input type="range" id="smoke-slider" min="0" max="100" value="0" />
+      <span>Maksimalus dūmas</span>
+    </div>
+  </section>
+
+  <audio id="lab-voice" loop>
+    <source src="VIETOJ_SAVO_AUDIO_FAILO.mp3" type="audio/mpeg" />
+  </audio>
+
+  <footer>
+    <div class="quality-stamp">
+      Sertifikuota „Fonkačitos asociacijos“.<br />
+      Kokybė: Ne chujeviausia.
+    </div>
+    <p class="footer-note">Ačiū už tuos 9 metus.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
